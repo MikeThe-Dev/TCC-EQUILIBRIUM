@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: equilibrium-api
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3002
+      - key: HOST
+        value: 0.0.0.0
